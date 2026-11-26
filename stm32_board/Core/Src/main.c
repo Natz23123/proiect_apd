@@ -106,7 +106,7 @@ typedef enum { G_NONE, G_NEXT, G_PREV} gesture_t;
 static uint32_t block_until = 0;
 
 // FUNCTIE AJUTATOARE PENTRU DETECTAREA GESTURILOR
-static gesture_t detect_gesture(const uint16_t distances[3], uint32_t now){
+static gesture_t detect_swipe(const uint16_t distances[3], uint32_t now){
   static uint32_t t[3] = {0, 0, 0}; // TIMPURILE PENTRU FIECARE SENZOR (STANGA, CENTRU, DREAPTA)
   static uint32_t last_seen = 0; // ULTIMA DATA CAND A FOST VAZUT UN OBIECT
   static uint8_t wait_release = 0; 
@@ -184,8 +184,8 @@ static zoom_t detect_zoom(const uint16_t distances[3], uint32_t now){
   }
 
   int diff = (int)last_distances[1] - (int)start_c;
-  if (diff <= -ZOOM_DELTA) { active = 0; zoom_block = now + COOLDOWN_MS; return ZOOM_IN; }
-  if (diff >=  ZOOM_DELTA) { active = 0; zoom_block = now + COOLDOWN_MS; return ZOOM_OUT; }
+  if (diff <= -ZOOM_DELTA) { active = 0; zoom_block = now + COOLDOWN_MS; block_until = now + COOLDOWN_MS; return ZOOM_IN; }
+  if (diff >=  ZOOM_DELTA) { active = 0; zoom_block = now + COOLDOWN_MS; block_until = now + COOLDOWN_MS; return ZOOM_OUT; }
   return ZOOM_NONE;
 }
 
@@ -290,7 +290,7 @@ int main(void)
             VL53L1X_ClearInterrupt(addrs3[k]); // CURATA INTERRUPTUL PENTRU A PERMITE URMATOAREA MASURARE
         }
     }
-    gesture_t gesture = detect_gesture(distance, HAL_GetTick());
+    gesture_t gesture = detect_swipe(distance, HAL_GetTick());
     if (gesture == G_NEXT) HAL_UART_Transmit(&huart2, (uint8_t*)"NEXT\r\n", 6, 100);
     if (gesture == G_PREV) HAL_UART_Transmit(&huart2, (uint8_t*)"PREV\r\n", 6, 100);
     if (gesture == G_NONE) {
