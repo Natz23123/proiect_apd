@@ -13,5 +13,5 @@
 | Signal Processing / Gesture Engineer 2 | Pagu Adrian | s78420424-png | Clasificare Swipe Left/Right, Zoom In/Out, Reset, scor încredere și cooldown |
 | Desktop Application Developer 1 | Niscov Ioan | justionut-n1s | Aplicație desktop Galerie Foto cu navigare și Zoom In / Zoom Out real + HUD ToF |
 | Desktop Application Developer 2 | Stanciu Catalin-Gabriel | cataliiin | Control Microsoft PowerPoint (Slide Prev/Next + Zoom pe slide) și comutator moduri |
-| QA / Metrics Engineer | Gavra Sorin-Andrei | | Colectare încercări multi-utilizator, matrice de confuzie, latență și false positives |
-| DevOps / Integration Engineer | Giurgea Andrei | | Automatizare build firmware + aplicație PC, configurare port/praguri și CI |
+| QA / Metrics Engineer | Gavra Sorin-Andrei | soringavra | Colectare încercări multi-utilizator, matrice de confuzie, latență și false positives |
+| DevOps / Integration Engineer | Giurgea Andrei | AndreigiurgeaSS | Automatizare build firmware + aplicație PC, configurare port/praguri și CI |
